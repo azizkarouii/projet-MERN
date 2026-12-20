@@ -60,6 +60,8 @@ npm install
 npm run dev    # http://localhost:5173
 ```
 
+Sans configuration, le client utilise l'API `http://localhost:5000/api`. Pour une autre adresse, définir la variable `VITE_API_URL`.
+
 ## Comptes de démonstration
 
 Créés par `npm run seed`, avec le mot de passe `SEED_PASSWORD` du fichier `.env` :
