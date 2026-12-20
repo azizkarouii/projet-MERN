@@ -21,7 +21,7 @@ export default function GroupeCreate() {
 
   return (
     <div className="boite">
-      <h2>Créer un groupe</h2>
+      <h1>Créer un groupe</h1>
       <Message type="erreur" texte={erreur} />
       <GroupeForm
         valeurs={{ nom: '', matiere: MATIERES[0], description: '', places: 5 }}

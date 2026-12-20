@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import api, { lireErreur } from '../services/api';
 import Message from '../components/Message';
+import Chargement from '../components/Chargement';
 
 export default function Admin() {
   const moi = useSelector((state) => state.auth.user);
@@ -43,14 +44,14 @@ export default function Admin() {
     }
   };
 
-  if (loading) return <p>Chargement...</p>;
+  if (loading) return <Chargement />;
 
   return (
     <>
-      <h2>Administration</h2>
+      <h1>Administration</h1>
       <Message type="erreur" texte={erreur} />
 
-      <h3>Utilisateurs ({users.length})</h3>
+      <h2>Utilisateurs ({users.length})</h2>
       <div className="tableau">
         <table>
           <thead>
@@ -61,7 +62,7 @@ export default function Admin() {
               <tr key={u._id}>
                 <td>{u.name}</td>
                 <td>{u.email}</td>
-                <td>{u.role}</td>
+                <td><span className={u.role === 'admin' ? 'badge matiere-2' : 'badge'}>{u.role}</span></td>
                 <td>
                   <div className="actions">
                     {u.role !== 'admin' && (
@@ -82,7 +83,7 @@ export default function Admin() {
         </table>
       </div>
 
-      <h3>Groupes ({groupes.length})</h3>
+      <h2>Groupes ({groupes.length})</h2>
       <div className="tableau">
         <table>
           <thead>

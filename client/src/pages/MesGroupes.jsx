@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import api, { lireErreur } from '../services/api';
 import GroupeCard from '../components/GroupeCard';
 import Message from '../components/Message';
+import Chargement from '../components/Chargement';
+import Vide from '../components/Vide';
 
 export default function MesGroupes() {
   const [groupes, setGroupes] = useState([]);
@@ -23,17 +25,22 @@ export default function MesGroupes() {
     fetchMesGroupes();
   }, []);
 
-  if (loading) return <p>Chargement...</p>;
+  if (loading) return <Chargement />;
   if (erreur) return <Message type="erreur" texte={erreur} />;
 
   return (
     <>
       <div className="entete">
-        <h2>Mes groupes</h2>
+        <div>
+          <h1>Mes groupes</h1>
+          <p>Les groupes que vous avez créés ou rejoints.</p>
+        </div>
         <Link to="/groupes/nouveau" className="btn-primary">Créer un groupe</Link>
       </div>
       {groupes.length === 0 ? (
-        <p>Vous n'êtes dans aucun groupe. <Link to="/groupes">Parcourir les groupes</Link></p>
+        <Vide texte="Vous n'êtes dans aucun groupe.">
+          <Link to="/groupes" className="btn-secondaire">Parcourir les groupes</Link>
+        </Vide>
       ) : (
         <div className="card-grid">
           {groupes.map((groupe) => <GroupeCard key={groupe._id} groupe={groupe} />)}

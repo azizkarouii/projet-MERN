@@ -7,3 +7,6 @@ export const MATIERES = [
   'Mathématiques',
   'Langues'
 ];
+
+// Chaque matière a sa couleur de badge (matiere-1 à matiere-6 dans index.css)
+export const classeMatiere = (matiere) => `badge matiere-${MATIERES.indexOf(matiere) + 1}`;

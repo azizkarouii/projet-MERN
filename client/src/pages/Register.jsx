@@ -4,6 +4,7 @@ import { useDispatch } from 'react-redux';
 import api, { lireErreur } from '../services/api';
 import { loginSuccess } from '../redux/authSlice';
 import Message from '../components/Message';
+import CadreAuth from '../components/CadreAuth';
 
 export default function Register() {
   const [name, setName] = useState('');
@@ -28,8 +29,7 @@ export default function Register() {
   };
 
   return (
-    <div className="boite etroite">
-      <h2>Créer un compte</h2>
+    <CadreAuth titre="Créer un compte" accroche="Rejoignez les étudiants qui révisent ensemble.">
       <Message type="erreur" texte={erreur} />
       <form onSubmit={handleSubmit} className="formulaire">
         <label>
@@ -47,6 +47,6 @@ export default function Register() {
         <button type="submit" className="btn-primary">S'inscrire</button>
       </form>
       <p>Déjà inscrit ? <Link to="/login">Se connecter</Link></p>
-    </div>
+    </CadreAuth>
   );
 }

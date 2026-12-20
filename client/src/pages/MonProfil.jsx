@@ -3,6 +3,8 @@ import { useSelector } from 'react-redux';
 import api, { lireErreur } from '../services/api';
 import { MATIERES } from '../matieres';
 import Message from '../components/Message';
+import Avatar from '../components/Avatar';
+import Chargement from '../components/Chargement';
 import PasswordForm from '../components/PasswordForm';
 
 export default function MonProfil() {
@@ -79,12 +81,18 @@ export default function MonProfil() {
     }
   };
 
-  if (loading) return <p>Chargement...</p>;
+  if (loading) return <Chargement />;
 
   return (
     <div className="boite">
-      <h2>Mon profil</h2>
-      <p className="discret">{user.name}, {user.email}</p>
+      <h1>Mon profil</h1>
+      <div className="profil-tete">
+        <Avatar nom={user.name} />
+        <div>
+          <strong>{user.name}</strong>
+          <p className="discret">{user.email}</p>
+        </div>
+      </div>
       <Message type="erreur" texte={erreur} />
       <Message type="succes" texte={succes} />
 

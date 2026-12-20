@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import Icone from '../components/Icone';
 
 export default function Accueil() {
   const user = useSelector((state) => state.auth.user);
@@ -25,15 +26,18 @@ export default function Accueil() {
 
       <section className="card-grid">
         <div className="card">
-          <h3>Rejoindre un groupe</h3>
+          <Icone nom="groupe" />
+          <h2>Rejoindre un groupe</h2>
           <p>Filtrez par matière et prenez une place tant qu'il en reste.</p>
         </div>
         <div className="card">
-          <h3>Planifier des séances</h3>
+          <Icone nom="calendrier" />
+          <h2>Planifier des séances</h2>
           <p>Le créateur du groupe fixe le chapitre, la date et la salle.</p>
         </div>
         <div className="card">
-          <h3>Donner son avis</h3>
+          <Icone nom="avis" />
+          <h2>Donner son avis</h2>
           <p>Les membres notent le groupe pour guider les prochains.</p>
         </div>
       </section>

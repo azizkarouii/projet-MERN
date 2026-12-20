@@ -4,6 +4,7 @@ import { useDispatch } from 'react-redux';
 import api, { lireErreur } from '../services/api';
 import { loginSuccess } from '../redux/authSlice';
 import Message from '../components/Message';
+import CadreAuth from '../components/CadreAuth';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -27,8 +28,7 @@ export default function Login() {
   };
 
   return (
-    <div className="boite etroite">
-      <h2>Connexion</h2>
+    <CadreAuth titre="Connexion" accroche="Retrouvez vos groupes et vos prochaines séances.">
       <Message type="erreur" texte={erreur} />
       <form onSubmit={handleSubmit} className="formulaire">
         <label>
@@ -42,6 +42,6 @@ export default function Login() {
         <button type="submit" className="btn-primary">Se connecter</button>
       </form>
       <p>Pas de compte ? <Link to="/register">Créer un compte</Link></p>
-    </div>
+    </CadreAuth>
   );
 }

@@ -2,7 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import api, { lireErreur } from '../services/api';
+import { classeMatiere } from '../matieres';
 import Message from '../components/Message';
+import Avatar from '../components/Avatar';
+import Chargement from '../components/Chargement';
+import Etoiles from '../components/Etoiles';
+import Places from '../components/Places';
+import Vide from '../components/Vide';
 import SeanceForm from '../components/SeanceForm';
 import AvisForm from '../components/AvisForm';
 
@@ -64,7 +70,7 @@ export default function GroupeDetail() {
     }
   };
 
-  if (loading) return <p>Chargement...</p>;
+  if (loading) return <Chargement />;
   if (!groupe) {
     return (
       <>
@@ -84,18 +90,24 @@ export default function GroupeDetail() {
 
   return (
     <>
-      <Link to="/groupes">Retour aux groupes</Link>
+      <Link to="/groupes" className="retour">← Retour aux groupes</Link>
       <Message type="erreur" texte={erreur} />
 
       <section className="boite large">
-        <span className="badge">{groupe.matiere}</span>
-        <h2>{groupe.nom}</h2>
+        <span className={classeMatiere(groupe.matiere)}>{groupe.matiere}</span>
+        <h1>{groupe.nom}</h1>
         <p>{groupe.description}</p>
         <p className="discret">Créé par {groupe.createur?.name}</p>
 
-        <h3>Membres ({groupe.membres.length}/{groupe.places})</h3>
-        <ul className="etiquettes">
-          {groupe.membres.map((m) => <li key={m._id}>{m.name}</li>)}
+        <h2>Membres</h2>
+        <Places nombre={groupe.membres.length} total={groupe.places} />
+        <ul className="membres">
+          {groupe.membres.map((m) => (
+            <li key={m._id}>
+              <Avatar nom={m.name} />
+              {m.name}
+            </li>
+          ))}
         </ul>
 
         <div className="actions">
@@ -105,7 +117,7 @@ export default function GroupeDetail() {
               Rejoindre le groupe
             </button>
           )}
-          {user && !estMembre && estComplet && <span className="places complet">Groupe complet</span>}
+          {user && !estMembre && estComplet && <p className="discret">Ce groupe est complet, vous ne pouvez pas le rejoindre.</p>}
           {estMembre && !estCreateur && (
             <button type="button" className="btn-secondaire" onClick={() => executer(() => api.post(`/groupes/${id}/quitter`))}>
               Quitter le groupe
@@ -123,11 +135,15 @@ export default function GroupeDetail() {
       <div className="colonnes">
         <section>
           <h2>Séances</h2>
-          {seances.length === 0 && <p>Aucune séance planifiée.</p>}
+          {seances.length === 0 && <Vide texte="Aucune séance planifiée." />}
           {seances.map((s) => (
             <div key={s._id} className="ligne">
-              <div>
-                <strong>{s.chapitre}</strong>
+              <div className="date" aria-hidden="true">
+                <strong>{new Date(s.date).getDate()}</strong>
+                {new Date(s.date).toLocaleDateString('fr-FR', { month: 'short' })}
+              </div>
+              <div className="ligne-texte">
+                <h3>{s.chapitre}</h3>
                 <p className="discret">
                   {new Date(s.date).toLocaleString('fr-FR', { dateStyle: 'full', timeStyle: 'short' })}, salle {s.salle}
                 </p>
@@ -146,11 +162,13 @@ export default function GroupeDetail() {
 
         <section>
           <h2>Avis</h2>
-          {avis.length === 0 && <p>Aucun avis pour le moment.</p>}
+          {avis.length === 0 && <Vide texte="Aucun avis pour le moment." />}
           {avis.map((a) => (
             <div key={a._id} className="ligne">
-              <div>
-                <strong>{a.note}/5, {a.user?.name}</strong>
+              <Avatar nom={a.user?.name} />
+              <div className="ligne-texte">
+                <h3>{a.user?.name}</h3>
+                <Etoiles note={a.note} />
                 <p>{a.commentaire}</p>
               </div>
               {(estAdmin || (user && a.user?._id === user._id)) && (

@@ -4,6 +4,8 @@ import api, { lireErreur } from '../services/api';
 import { MATIERES } from '../matieres';
 import GroupeCard from '../components/GroupeCard';
 import Message from '../components/Message';
+import Chargement from '../components/Chargement';
+import Vide from '../components/Vide';
 
 export default function GroupeList() {
   const [groupes, setGroupes] = useState([]);
@@ -26,7 +28,7 @@ export default function GroupeList() {
     fetchGroupes();
   }, []);
 
-  if (loading) return <p>Chargement des groupes...</p>;
+  if (loading) return <Chargement />;
   if (erreur) return <Message type="erreur" texte={erreur} />;
 
   const groupesFiltres = matiereActive === 'Toutes'
@@ -36,7 +38,10 @@ export default function GroupeList() {
   return (
     <>
       <div className="entete">
-        <h2>Groupes de révision</h2>
+        <div>
+          <h1>Groupes de révision</h1>
+          <p>Choisissez une matière et prenez une place.</p>
+        </div>
         <Link to="/groupes/nouveau" className="btn-primary">Créer un groupe</Link>
       </div>
 
@@ -45,6 +50,7 @@ export default function GroupeList() {
           <button
             key={m}
             type="button"
+            aria-pressed={matiereActive === m}
             className={matiereActive === m ? 'filter-btn active' : 'filter-btn'}
             onClick={() => setMatiereActive(m)}
           >
@@ -53,7 +59,11 @@ export default function GroupeList() {
         ))}
       </div>
 
-      {groupesFiltres.length === 0 && <p>Aucun groupe dans cette matière pour le moment.</p>}
+      {groupesFiltres.length === 0 && (
+        <Vide texte="Aucun groupe dans cette matière pour le moment.">
+          <Link to="/groupes/nouveau" className="btn-secondaire">Créer le premier</Link>
+        </Vide>
+      )}
 
       <div className="card-grid">
         {groupesFiltres.map((groupe) => <GroupeCard key={groupe._id} groupe={groupe} />)}

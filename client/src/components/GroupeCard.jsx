@@ -1,21 +1,22 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { classeMatiere } from '../matieres';
+import Avatar from './Avatar';
+import Places from './Places';
 
 export default function GroupeCard({ groupe }) {
-  const placesLibres = groupe.places - groupe.membres.length;
-
   return (
-    <div className="card">
-      <span className="badge">{groupe.matiere}</span>
-      <h3>{groupe.nom}</h3>
+    <article className="card card-groupe">
+      <span className={classeMatiere(groupe.matiere)}>{groupe.matiere}</span>
+      <h2><Link to={`/groupes/${groupe._id}`}>{groupe.nom}</Link></h2>
       <p>{groupe.description}</p>
-      <p className="discret">Créé par {groupe.createur?.name}</p>
       <div className="card-bas">
-        <span className={placesLibres > 0 ? 'places' : 'places complet'}>
-          {placesLibres > 0 ? `${groupe.membres.length}/${groupe.places} membres` : 'Complet'}
-        </span>
-        <Link to={`/groupes/${groupe._id}`}>Voir le groupe</Link>
+        <div className="personne">
+          <Avatar nom={groupe.createur?.name} />
+          <span className="discret">Créé par {groupe.createur?.name}</span>
+        </div>
+        <Places nombre={groupe.membres.length} total={groupe.places} />
       </div>
-    </div>
+    </article>
   );
 }

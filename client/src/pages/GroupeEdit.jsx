@@ -34,7 +34,7 @@ export default function GroupeEdit() {
 
   return (
     <div className="boite">
-      <h2>Modifier le groupe</h2>
+      <h1>Modifier le groupe</h1>
       <Message type="erreur" texte={erreur} />
       {/* Le formulaire attend les données, car il les lit à son premier affichage */}
       {groupe && <GroupeForm valeurs={groupe} onEnvoyer={handleModifier} texteBouton="Enregistrer" />}
