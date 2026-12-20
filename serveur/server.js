@@ -25,6 +25,11 @@ app.get('/', (req, res) => {
   res.json({ message: "Bienvenue sur l'API PolyEntraide" });
 });
 
+// Permet de vérifier que l'API est en ligne (utile après le déploiement)
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok' });
+});
+
 app.use('/api/users', userRoutes);
 app.use('/api/profils', profilRoutes);
 app.use('/api/groupes', groupeRoutes);
