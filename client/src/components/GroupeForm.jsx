@@ -17,7 +17,7 @@ export default function GroupeForm({ valeurs, onEnvoyer, texteBouton }) {
     <form onSubmit={handleSubmit} className="formulaire">
       <label>
         Nom du groupe
-        <input type="text" required value={nom} onChange={(e) => setNom(e.target.value)} />
+        <input type="text" required placeholder="Ex. Révision MongoDB" value={nom} onChange={(e) => setNom(e.target.value)} />
       </label>
       <label>
         Matière
@@ -27,11 +27,18 @@ export default function GroupeForm({ valeurs, onEnvoyer, texteBouton }) {
       </label>
       <label>
         Description
-        <textarea rows="4" required value={description} onChange={(e) => setDescription(e.target.value)} />
+        <textarea
+          rows="4"
+          required
+          placeholder="Ce que vous allez réviser, le niveau attendu, le rythme des séances..."
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+        />
       </label>
       <label>
         Nombre de places
         <input type="number" min="2" max="30" required value={places} onChange={(e) => setPlaces(e.target.value)} />
+        <span className="aide">Entre 2 et 30, vous compris</span>
       </label>
       <button type="submit" className="btn-primary">{texteBouton}</button>
     </form>

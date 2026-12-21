@@ -32,29 +32,39 @@ export default function Navbar() {
           aria-controls="menu"
           onClick={() => setOuvert(!ouvert)}
         >
+          <span className={ouvert ? 'burger croix' : 'burger'} aria-hidden="true"></span>
           {ouvert ? 'Fermer' : 'Menu'}
         </button>
 
         {/* Un clic sur un lien referme le menu */}
         <nav id="menu" className={ouvert ? 'ouvert' : ''} onClick={() => setOuvert(false)}>
-          <NavLink to="/groupes" className={classe}>Groupes</NavLink>
-          {user ? (
-            <>
-              <NavLink to="/mes-groupes" className={classe}>Mes groupes</NavLink>
-              <NavLink to="/etudiants" className={classe}>Étudiants</NavLink>
-              {user.role === 'admin' && <NavLink to="/admin" className={classe}>Admin</NavLink>}
-              <NavLink to="/profil" className={(etat) => `${classe(etat)} nav-profil`}>
-                <Avatar nom={user.name} />
-                Mon profil
-              </NavLink>
-              <button type="button" className="nav-link" onClick={handleLogout}>Déconnexion</button>
-            </>
-          ) : (
-            <>
-              <NavLink to="/login" className={classe}>Connexion</NavLink>
-              <NavLink to="/register" className={classe}>Inscription</NavLink>
-            </>
-          )}
+          <div className="nav-liens">
+            <NavLink to="/groupes" className={classe}>Groupes</NavLink>
+            {user && (
+              <>
+                <NavLink to="/mes-groupes" className={classe}>Mes groupes</NavLink>
+                <NavLink to="/etudiants" className={classe}>Étudiants</NavLink>
+                {user.role === 'admin' && <NavLink to="/admin" className={classe}>Admin</NavLink>}
+              </>
+            )}
+          </div>
+
+          <div className="nav-compte">
+            {user ? (
+              <>
+                <NavLink to="/profil" className={({ isActive }) => (isActive ? 'nav-profil active' : 'nav-profil')}>
+                  <Avatar nom={user.name} />
+                  {user.name.split(' ')[0]}
+                </NavLink>
+                <button type="button" className="nav-sortie" onClick={handleLogout}>Déconnexion</button>
+              </>
+            ) : (
+              <>
+                <NavLink to="/login" className={classe}>Connexion</NavLink>
+                <Link to="/register" className="btn-primary nav-cta">S'inscrire</Link>
+              </>
+            )}
+          </div>
         </nav>
       </div>
     </header>

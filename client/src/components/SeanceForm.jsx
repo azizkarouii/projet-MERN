@@ -21,7 +21,7 @@ export default function SeanceForm({ onEnvoyer }) {
       <h3>Planifier une séance</h3>
       <label>
         Chapitre
-        <input type="text" required value={chapitre} onChange={(e) => setChapitre(e.target.value)} />
+        <input type="text" required placeholder="Ex. Les jointures" value={chapitre} onChange={(e) => setChapitre(e.target.value)} />
       </label>
       <label>
         Date et heure
@@ -29,7 +29,7 @@ export default function SeanceForm({ onEnvoyer }) {
       </label>
       <label>
         Salle
-        <input type="text" required value={salle} onChange={(e) => setSalle(e.target.value)} />
+        <input type="text" required placeholder="Ex. B12" value={salle} onChange={(e) => setSalle(e.target.value)} />
       </label>
       <button type="submit" className="btn-primary">Ajouter la séance</button>
     </form>

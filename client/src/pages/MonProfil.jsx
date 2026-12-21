@@ -99,7 +99,7 @@ export default function MonProfil() {
       <form onSubmit={handleSubmit} className="formulaire">
         <label>
           Filière
-          <input type="text" required value={filiere} onChange={(e) => setFiliere(e.target.value)} />
+          <input type="text" required placeholder="Ex. Génie logiciel" value={filiere} onChange={(e) => setFiliere(e.target.value)} />
         </label>
         <label>
           Année d'étude
@@ -109,6 +109,7 @@ export default function MonProfil() {
         </label>
         <fieldset>
           <legend>Matières dans lesquelles je peux aider</legend>
+          <p className="aide">Les autres étudiants vous trouveront dans la page Étudiants.</p>
           {MATIERES.map((m) => (
             <label key={m} className="case">
               <input type="checkbox" checked={matieresFortes.includes(m)} onChange={() => basculerMatiere(m)} />
@@ -117,8 +118,15 @@ export default function MonProfil() {
           ))}
         </fieldset>
         <label>
-          Bio (200 caractères maximum)
-          <textarea rows="3" maxLength="200" value={bio} onChange={(e) => setBio(e.target.value)} />
+          Bio
+          <textarea
+            rows="3"
+            maxLength="200"
+            placeholder="Vos disponibilités, ce que vous pouvez expliquer..."
+            value={bio}
+            onChange={(e) => setBio(e.target.value)}
+          />
+          <span className="aide compteur">{bio.length}/200</span>
         </label>
         <div className="actions">
           <button type="submit" className="btn-primary">{existe ? 'Enregistrer' : 'Créer mon profil'}</button>

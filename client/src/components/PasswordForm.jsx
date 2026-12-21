@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import api, { lireErreur } from '../services/api';
 import Message from './Message';
+import ChampMotDePasse from './ChampMotDePasse';
 
 export default function PasswordForm() {
   const [oldPassword, setOldPassword] = useState('');
@@ -27,14 +28,20 @@ export default function PasswordForm() {
       <h3>Changer mon mot de passe</h3>
       <Message type="erreur" texte={erreur} />
       <Message type="succes" texte={succes} />
-      <label>
-        Ancien mot de passe
-        <input type="password" required value={oldPassword} onChange={(e) => setOldPassword(e.target.value)} />
-      </label>
-      <label>
-        Nouveau mot de passe (6 caractères minimum)
-        <input type="password" required minLength="6" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
-      </label>
+      <ChampMotDePasse
+        label="Ancien mot de passe"
+        autoComplete="current-password"
+        value={oldPassword}
+        onChange={(e) => setOldPassword(e.target.value)}
+      />
+      <ChampMotDePasse
+        label="Nouveau mot de passe"
+        aide="6 caractères minimum"
+        minLength="6"
+        autoComplete="new-password"
+        value={newPassword}
+        onChange={(e) => setNewPassword(e.target.value)}
+      />
       <button type="submit" className="btn-secondaire">Mettre à jour</button>
     </form>
   );
